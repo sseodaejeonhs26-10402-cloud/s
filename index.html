@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b39">
+  <meta name="description" content="정문과 운동장의 차량 혼잡도, 우회 하차 구역과 안전 보행로를 한눈에 확인하는 등굣길 안전 앱 시연판">
+  <title>안심 등굣길 | 학교 앞 혼잡 안내</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><span>안심 등굣길<small>SAFE SCHOOL ROUTE</small></span></div>
+      <div class="top-right"><span class="demo-pill">시연용 화면</span><span id="clock" class="clock" aria-label="현재 시각"></span></div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> 등교 시간 교통 현황</div>
+          <h1 id="hero-title">안전한 등굣길,<br><em>동선을 나누는 것부터.</em></h1>
+          <p>차량 혼잡을 미리 확인하고, 안전한 하차 위치와 보행 경로를 안내받으세요.</p>
+          <div class="hero-actions"><button id="simulate" class="primary-btn" type="button">차량 진입 시연</button><button id="reset" class="text-btn" type="button">상황 초기화</button></div>
+        </div>
+        <div class="hero-summary" aria-live="polite">
+          <span class="summary-label">현재 안내</span>
+          <div class="summary-icon" id="summary-icon" aria-hidden="true">↗</div>
+          <strong id="summary-title">정문 진입이 원활해요</strong>
+          <p id="summary-desc">운전자는 정문 하차 구역을 이용할 수 있습니다.</p>
+          <span class="summary-foot">혼잡 상태에 따라 안내가 자동으로 바뀝니다</span>
+        </div>
+      </section>
+
+      <section class="demo-controls" aria-labelledby="demo-title">
+        <div><span class="overline">DEMO CONTROLS</span><h2 id="demo-title">혼잡도 설정 후 차량 진입 시연</h2><p id="demo-help">정문과 운동장을 각각 0~100%로 설정하세요. 시연해도 설정한 혼잡도는 유지됩니다.</p></div>
+        <div class="sliders">
+          <div class="congestion-control"><label for="gate-slider">정문 <output id="gate-output" for="gate-slider gate-number">32%</output></label><input id="gate-slider" type="range" min="0" max="100" step="1" value="32" aria-describedby="demo-help"><div class="percent-input"><label for="gate-number">정문 혼잡도 직접 입력</label><input id="gate-number" type="number" min="0" max="100" step="1" value="32" inputmode="numeric"><span>%</span></div></div>
+          <div class="congestion-control"><label for="field-slider">운동장 <output id="field-output" for="field-slider field-number">54%</output></label><input id="field-slider" type="range" min="0" max="100" step="1" value="54" aria-describedby="demo-help"><div class="percent-input"><label for="field-number">운동장 혼잡도 직접 입력</label><input id="field-number" type="number" min="0" max="100" step="1" value="54" inputmode="numeric"><span>%</span></div></div>
+        </div>
+        <button id="simulate-custom" class="primary-btn" type="button">설정한 혼잡도로 차량 진입 시연</button>
+      </section>
+
+      <div class="section-head"><div><span class="overline">TRAFFIC STATUS</span><h2>구역별 차량 혼잡도</h2></div><span class="updated" id="updated">방금 업데이트</span></div>
+      <section class="status-grid" aria-label="구역별 혼잡 상태">
+        <article class="status-card" id="gate-card"><div class="card-top"><div class="area-icon gate">G</div><span class="status-badge" id="gate-badge">원활</span></div><h3>정문</h3><p>학교 정문 진입로</p><div class="meter" role="meter" aria-label="정문 차량 혼잡도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="32" id="gate-meter"><span id="gate-fill"></span></div><div class="card-bottom"><strong id="gate-value">32%</strong><span id="gate-caption">여유 있게 진입 가능</span></div></article>
+        <article class="status-card" id="field-card"><div class="card-top"><div class="area-icon field">F</div><span class="status-badge" id="field-badge">보통</span></div><h3>운동장</h3><p>운동장 쪽 차량 동선</p><div class="meter" role="meter" aria-label="운동장 차량 혼잡도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="54" id="field-meter"><span id="field-fill"></span></div><div class="card-bottom"><strong id="field-value">54%</strong><span id="field-caption">서행하며 진입하세요</span></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel route-panel" aria-labelledby="route-title"><div class="panel-heading"><div><span class="overline">SAFE ROUTE</span><h2 id="route-title">추천 하차 · 보행 동선</h2></div><span id="route-tag" class="route-tag">정문 이용</span></div><div class="route-map" aria-label="학교 주변 동선 안내"><div class="map-road road-one"></div><div class="map-road road-two"></div><div class="map-school">학교<small>교사 · 학생 출입</small></div><div class="map-gate">정문</div><div class="map-field">운동장</div><div class="map-drop">임시 하차 구역</div><div class="route-line default-route" id="route-line"></div><div class="walk-line"></div><span class="map-legend car">● 차량 동선</span><span class="map-legend walk">● 안전 보행로</span></div><div class="route-steps"><div class="step"><span>1</span><div><strong id="drop-title">정문 하차 구역 이용</strong><p id="drop-desc">정문 앞 지정 구역에서 하차하세요.</p></div></div><div class="step"><span>2</span><div><strong>보행로로 이동</strong><p>차량 동선과 분리된 보행로를 따라 교내로 이동하세요.</p></div></div></div></article>
+        <article class="panel alert-panel" aria-labelledby="alert-title"><div class="panel-heading"><div><span class="overline">SAFETY ALERT</span><h2 id="alert-title">차량 접근 알림</h2></div><span id="alert-count" class="count-pill">0건</span></div><div class="role-tabs" role="tablist" aria-label="안내 대상"><button class="role-tab active" role="tab" aria-selected="true" data-role="driver" type="button">운전자</button><button class="role-tab" role="tab" aria-selected="false" data-role="student" type="button">보행 학생</button><button class="role-tab" role="tab" aria-selected="false" data-role="guide" type="button">지도 담당자</button></div><div class="role-message" id="role-message" aria-live="polite"><div class="message-icon" aria-hidden="true">🚙</div><strong id="role-title">지정 하차 구역을 이용하세요</strong><p id="role-desc">정문 진입이 원활합니다. 보행 학생을 살피며 서행하세요.</p></div><div class="alert-log"><div class="log-head">최근 알림 <span>이 화면에서만 표시</span></div><ul id="log-list"><li class="empty-log">차량 진입 시연을 누르면 경고가 표시됩니다.</li></ul></div></article>
+      </section>
+
+
+    </main>
+    <footer><span>안심 등굣길 · 서비스 시연판</span><span>실제 혼잡 감지와 알림 전송에는 센서 · 위치 · 알림 시스템 연동이 필요합니다.</span></footer>
+  </div>
+  <script src="./script.js"></script>
+</body>
+</html>
